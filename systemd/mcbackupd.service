@@ -1,0 +1,15 @@
+[Unit]
+Description=Tiny Minecraft backup API
+After=network.target
+
+[Service]
+Type=simple
+User=minecraft
+WorkingDirectory=/opt/mc-backup
+ExecStart=/usr/bin/python3 /opt/mc-backup/mcbackupd.py /opt/mc-backup/config.json
+Restart=on-failure
+KillSignal=SIGTERM
+TimeoutStopSec=90
+
+[Install]
+WantedBy=multi-user.target
